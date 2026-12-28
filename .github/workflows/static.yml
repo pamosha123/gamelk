@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Games.lk — Indie Gaming</title>
+<style>
+*{box-sizing:border-box}
+:root{--yellow:#ffda24;--bg:#101010;--panel:#191919;--border:#2a2a2a;--muted:#a0a0a0}
+body{margin:0;background:var(--bg);color:#fff;font:14px Arial,Helvetica,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button,input,select,textarea{outline-offset:4px}
+button{border:0;font-weight:700}
+button:disabled{opacity:.5;cursor:not-allowed}
+header{height:76px;border-bottom:1px solid #262626;display:flex;align-items:center;justify-content:space-between;padding:0 5%;gap:24px;background:#111;position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:900;letter-spacing:-1.6px;cursor:pointer}
+.brand em{font-style:normal;color:var(--yellow)}
+.logo{width:34px;height:34px;background:var(--yellow);border-radius:9px;display:grid;place-items:center;color:#111;font-size:20px;transform:rotate(-5deg)}
+nav{display:flex;gap:26px}
+nav button{background:none;color:#a8a8a8;padding:12px 0}
+nav button:hover,nav button.active{color:var(--yellow)}
+.primary{background:var(--yellow);color:#111;padding:13px 19px;border-radius:7px}
+.primary:hover{background:#ffe768;box-shadow:0 0 24px #ffda2428}
+.secondary{background:#242424;color:white;padding:12px 17px;border:1px solid #444;border-radius:7px}
+.secondary:hover{border-color:var(--yellow)}
+main{max-width:1400px;margin:auto;padding:28px 5% 60px}
+.hero{position:relative;overflow:hidden;min-height:375px;display:flex;align-items:center;border-radius:17px;border:1px solid #504526;background:linear-gradient(110deg,#191918 0%,#252414 50%,#5a4611 100%);padding:48px}
+.hero-copy{position:relative;z-index:2;max-width:550px}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:2px;color:var(--yellow);display:flex;align-items:center;gap:8px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--yellow);box-shadow:0 0 12px var(--yellow)}
+h1{font-size:clamp(44px,6vw,80px);line-height:.98;letter-spacing:-4px;margin:20px 0;font-weight:950}
+h1 span{color:var(--yellow)}
+.hero p{color:#c2c1b9;line-height:1.75;font-size:16px;max-width:375px;margin-bottom:27px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-art{position:absolute;right:-5%;top:0;width:56%;height:100%;overflow:hidden;background:radial-gradient(ellipse,#b9982340,transparent 65%)}
+.ring{position:absolute;width:70%;aspect-ratio:1;border:1px solid #ffce3b55;right:5%;top:-12%;border-radius:50%;box-shadow:0 0 70px #d8aa0525,inset 0 0 30px #e5ac191b}
+.ring:before,.ring:after{content:'';position:absolute;inset:9%;border:1px solid #ffce3b33;border-radius:50%}
+.ring:after{inset:19%}
+.controller{position:absolute;top:31%;right:13%;width:60%;height:39%;transform:rotate(-13deg);border-radius:45% 45% 37% 37%;background:linear-gradient(145deg,#ffe96b,#efbc00 55%,#9b6d00);box-shadow:inset 0 8px 14px #fff5aa88,0 25px 40px #0008,0 0 60px #ffda2433}
+.controller:before,.controller:after{content:'';position:absolute;width:31%;height:93%;background:linear-gradient(140deg,#ffe36a,#dba800 65%,#896300);border-radius:35% 35% 48% 48%;bottom:-35%;z-index:-1}
+.controller:before{left:0;transform:rotate(18deg)}
+.controller:after{right:0;transform:rotate(-18deg)}
+.cross{position:absolute;left:17%;top:26%;font-size:clamp(35px,6vw,75px);line-height:1;color:#262522;text-shadow:0 3px 1px #0e0e0e}
+.game-buttons{position:absolute;right:13%;top:24%;display:grid;grid-template-columns:repeat(2,20px);gap:7px;transform:rotate(45deg)}
+.game-buttons i{width:20px;height:20px;background:#252525;border-radius:50%;box-shadow:0 3px 0 #000}
+.analog{position:absolute;width:16%;aspect-ratio:1;background:#30302e;border:5px solid #c4a000;border-radius:50%;bottom:6%;left:41%;box-shadow:0 2px 5px #000}
+.hero-grid{position:absolute;inset:0;opacity:.14;background-image:linear-gradient(#e3b91d33 1px,transparent 1px),linear-gradient(90deg,#e3b91d33 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(90deg,transparent,black)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:24px 0 44px;background:var(--panel);border:1px solid var(--border);border-radius:10px}
+.stat{padding:20px;text-align:center;border-right:1px solid var(--border)}
+.stat:last-child{border:0}.stat strong{display:block;font-size:24px;color:var(--yellow);margin-bottom:5px}.stat span{color:var(--muted);font-size:12px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:25px 0 20px;flex-wrap:wrap}
+h2{font-size:27px;letter-spacing:-.8px;margin:0 0 7px}
+.muted{color:var(--muted);line-height:1.6;margin:0}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 24px}
+input,select,textarea{color:white;background:#141414;border:1px solid #373737;border-radius:7px;padding:12px;min-width:0}
+input:focus,textarea:focus,select:focus{border-color:var(--yellow)}
+.search{flex:1;min-width:160px}
+.chip{border:1px solid #333;color:#c0c0c0;background:#191919;border-radius:6px;padding:10px 15px}
+.chip.active{background:var(--yellow);border-color:var(--yellow);color:#111}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.game-card{background:#191919;border:1px solid var(--border);border-radius:11px;overflow:hidden;transition:.2s;cursor:pointer}
+.game-card:hover{border-color:#8f7927;transform:translateY(-4px)}
+.cover{height:180px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;isolation:isolate}
+.cover img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.art1{background:radial-gradient(ellipse at 70% 20%,#ffb935,#613608 40%,#12131a 80%)}
+.art2{background:radial-gradient(ellipse at 70% 15%,#3aa6e1,#133958 45%,#111927 80%)}
+.art3{background:radial-gradient(ellipse at 50% 10%,#a879f2,#4c2869 45%,#180f25 80%)}
+.cover-grid{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 24px,#ffffff09 25px 26px),repeating-linear-gradient(90deg,transparent 0 40px,#ffffff09 41px 42px)}
+.landscape{position:absolute;width:110%;height:65%;left:-5%;bottom:-8%;background:#0d121a;clip-path:polygon(0 70%,15% 12%,29% 62%,44% 3%,59% 50%,75% 0,100% 58%,100% 100%,0 100%);opacity:.8}
+.art-symbol{font-size:70px;color:#fff7cf;z-index:1;text-shadow:0 0 28px #ffffff66;transform:rotate(-9deg)}
+.cover-tag{position:absolute;top:12px;left:12px;z-index:2;background:#0c0c0ccb;border:1px solid #ffffff30;font-size:10px;padding:6px 9px;border-radius:4px;text-transform:uppercase;letter-spacing:.7px;font-weight:700;color:#eee}
+.card-content{padding:18px}
+.genre{font-size:11px;color:var(--yellow);font-weight:800;text-transform:uppercase;letter-spacing:.8px}
+.card-content h3{font-size:20px;margin:9px 0}
+.card-content p{font-size:13px;line-height:1.6;color:#a6a6a6;margin:0;min-height:42px}
+.card-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #2f2f2f;padding-top:14px;margin-top:17px;gap:10px}
+.card-bottom span{font-size:11px;color:#888}
+.small{padding:9px 12px;font-size:12px}
+.banner{margin-top:42px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:25px;border:1px solid #3d3825;border-radius:10px;background:#201e17}
+.banner h3{margin:0 0 7px;font-size:18px}
+footer{border-top:1px solid var(--border);padding:28px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;color:#777;font-size:12px;flex-wrap:wrap}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:24px}
+.dashboard{display:grid;grid-template-columns:240px 1fr;gap:24px;margin-top:10px}
+.sidebar{height:fit-content}
+.sidebar button{display:block;width:100%;text-align:left;margin:7px 0;padding:13px;background:transparent;color:#bbb;border-radius:6px}
+.sidebar button.active{background:#ffda241a;color:var(--yellow)}
+.admin-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.notice{padding:13px 15px;background:#ffda240a;border:1px solid #ffda2433;border-radius:7px;color:#d4c788;font-size:12px;line-height:1.6;margin-bottom:22px}
+.game-row{display:flex;align-items:center;gap:13px;padding:15px 0;border-bottom:1px solid #303030}
+.mini-cover{width:62px;height:48px;border-radius:6px;object-fit:cover;display:grid;place-items:center;font-size:23px;flex-shrink:0}
+.grow{flex:1;min-width:0}.grow strong{display:block;margin-bottom:5px}
+.status{color:#a4e5ae;font-size:11px;border-radius:5px;padding:5px 7px;background:#21402a}
+.empty{text-align:center;padding:50px 18px;color:#999;border:1px dashed #444;border-radius:8px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{font-size:12px;color:#ccc;font-weight:700}
+.full{grid-column:1/-1}
+textarea{resize:vertical;min-height:100px}
+.upload-box{border:1px dashed #686039;background:#ffda2406;border-radius:9px;padding:20px}
+.upload-box input{width:100%;border:0;padding:7px 0;background:none}
+input[type=file]::file-selector-button{background:#333;border:0;color:white;border-radius:5px;padding:8px 10px;margin-right:9px;cursor:pointer}
+.detail-cover{height:280px;border-radius:12px;margin-bottom:25px}
+.detail-info{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;margin-top:24px}
+.detail-info p{line-height:1.8;color:#aaa;white-space:pre-wrap}
+iframe{width:100%;height:540px;border:1px solid #424242;border-radius:8px;background:#000}
+.danger{background:#3b2020;color:#ffafaf;border:1px solid #603030}
+dialog{max-width:460px;width:90%;background:#1b1b1b;color:white;border:1px solid #444;border-radius:12px;padding:24px}
+dialog::backdrop{background:#000b}
+.toast{position:fixed;bottom:20px;right:20px;z-index:50;background:var(--yellow);color:#111;padding:14px 20px;border-radius:8px;box-shadow:0 8px 30px #0008;font-weight:bold;display:none}
+@media(max-width:850px){header{padding:0 4%;gap:10px}nav{gap:15px}.hero{padding:32px;min-height:340px}.hero-copy{max-width:75%}.hero-art{opacity:.65;right:-12%}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard{grid-template-columns:1fr}.sidebar{display:none}.detail-info{grid-template-columns:1fr}}
+@media(max-width:520px){header{height:65px}.brand{font-size:22px}.logo{width:29px;height:29px}nav button:not(:nth-child(2)){display:none}nav{gap:0}header .primary{font-size:11px;padding:10px}main{padding:18px 4% 40px}.hero{padding:26px 20px;min-height:360px;align-items:end}.hero-copy{max-width:100%}.hero-art{opacity:.35;width:85%;right:-15%;top:-12%}h1{letter-spacing:-2px}.hero p{font-size:14px}.cards{grid-template-columns:1fr}.cover{height:200px}.stat{padding:16px 8px}.stat strong{font-size:20px}.stat span{font-size:10px}.banner{align-items:flex-start;flex-direction:column}.form-grid{grid-template-columns:1fr}.panel{padding:17px}.game-row{flex-wrap:wrap}.detail-cover{height:210px}footer{justify-content:center}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand" onclick="go('home')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')go('home')"><span class="logo">✛</span><span>Games<em>.lk</em></span></div>
+  <nav>
+    <button id="nav-home" onclick="go('home')">Home</button>
+    <button id="nav-games" onclick="go('games')">Games</button>
+    <button id="nav-about" onclick="go('about')">About</button>
+  </nav>
+  <button class="primary" onclick="go('admin')">⚙ Dashboard</button>
+</header>
+<main id="app"></main>
+<footer>
+  <div class="brand" style="font-size:19px"><span>Games<em>.lk</em></span></div>
+  <span>Independent games. Unlimited imagination.</span>
+  <span>© 2026 Games.lk</span>
+</footer>
+<div id="toast" class="toast" role="status"></div>
+<dialog id="confirmDialog">
+  <h2>Delete this game?</h2>
+  <p class="muted">The game and its uploaded files will be removed from this local library.</p>
+  <div class="actions" style="margin-top:20px"><button class="secondary" onclick="confirmDialog.close()">Cancel</button><button class="primary danger" id="deleteConfirm">Delete game</button></div>
+</dialog>
+<script>
+const app=document.getElementById('app');
+const samples=[
+{id:'demo1',title:'Solar Rush',genre:'Racing',description:'A high-speed adventure through a futuristic world.',art:'art1',symbol:'⚡',demo:true,platform:'Browser'},
+{id:'demo2',title:'Beyond the Horizon',genre:'Adventure',description:'Discover mysterious worlds beyond the familiar.',art:'art2',symbol:'✦',demo:true,platform:'Windows'},
+{id:'demo3',title:'Neon Circuit',genre:'Puzzle',description:'Explore a glowing universe of clever challenges.',art:'art3',symbol:'◈',demo:true,platform:'Browser'}
+];
+let games=[],page='home',category='All',search='',db=null,editing=null,selectedGame=null,objectUrls=[];
+const genres=['All','Action','Racing','Adventure','Puzzle','Simulation','Strategy','Platformer','Other'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function imageURL(blob){const url=URL.createObjectURL(blob);objectUrls.push(url);return url}
+function clearUrls(){objectUrls.forEach(u=>URL.revokeObjectURL(u));objectUrls=[]}
+function notify(s){const el=document.getElementById('toast');el.textContent=s;el.style.display='block';clearTimeout(window.toastTimeout);window.toastTimeout=setTimeout(()=>el.style.display='none',3300)}
+async function initialize(){
+try{
+ db=await new Promise((resolve,reject)=>{const req=indexedDB.open('games-lk-library-v1',1);req.onupgradeneeded=()=>req.result.createObjectStore('games',{keyPath:'id'});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});
+ games=await new Promise((resolve,reject)=>{const req=db.transaction('games').objectStore('games').getAll();req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});
+}catch(e){db=null}
+render()
+}
+async function persist(game,remove=false){
+if(!db)return;
+await new Promise((resolve,reject)=>{const tx=db.transaction('games','readwrite');const store=tx.objectStore('games');remove?store.delete(game.id):store.put(game);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)});
+}
+function go(next){page=next;category='All';search='';editing=null;render();window.scrollTo(0,0)}
+function allGames(){return [...games.filter(g=>g.status==='Published'),...samples]}
+function cover(g,extra=''){
+return `<div class="cover ${g.art||'art1'} ${extra}">
+${g.cover?`<img src="${imageURL(g.cover)}" alt="${esc(g.title)} cover">`:`<div class="cover-grid"></div><div class="landscape"></div><span class="art-symbol">${g.symbol||'✦'}</span>`}
+<span class="cover-tag">${g.demo?'Sample game':esc(g.platform)}</span></div>`
+}
+function card(g){
+return `<article class="game-card" onclick="detail('${g.id}')" tabindex="0" onkeydown="if(event.key==='Enter')detail('${g.id}')">${cover(g)}
+<div class="card-content"><span class="genre">${esc(g.genre)}</span><h3>${esc(g.title)}</h3><p>${esc(g.description.slice(0,100))}${g.description.length>100?'…':''}</p>
+<div class="card-bottom"><span>${g.demo?'DEMO CONCEPT':esc(g.platform)}</span><button class="primary small" onclick="event.stopPropagation();detail('${g.id}')">${g.demo?'View Game':g.platform==='Browser'?'▶ Play Game':'View & Download'} →</button></div></div></article>`
+}
+function gamesHTML(){
+const list=allGames().filter(g=>(category==='All'||g.genre===category)&&(g.title+' '+g.description+' '+g.genre).toLowerCase().includes(search.toLowerCase()));
+return list.length?list.map(card).join(''):'<div class="empty" style="grid-column:1/-1">No games found. Try another category or search.</div>'
+}
+function updateCards(){document.getElementById('cards').innerHTML=gamesHTML()}
+function setCategory(c,el){category=c;document.querySelectorAll('.chip').forEach(b=>b.classList.remove('active'));el.classList.add('active');updateCards()}
+function listing(){
+return `<div class="section-head" id="gameLibrary"><div><div class="eyebrow" style="margin-bottom:9px">THE LIBRARY</div><h2>${page==='home'?'Explore our games':'All Games'}</h2><p class="muted">Discover something new to play.</p></div></div>
+<div class="filters"><input class="search" aria-label="Search games" placeholder="⌕  Search games..." oninput="search=this.value;updateCards()" value="${esc(search)}"><button class="secondary" onclick="go('admin');showForm()">＋ Add Game</button></div>
+<div class="filters">${genres.map(g=>`<button class="chip ${category===g?'active':''}" onclick="setCategory('${g}',this)">${g}</button>`).join('')}</div><div class="cards" id="cards">${gamesHTML()}</div>`
+}
+function render(){
+clearUrls();
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.id==='nav-'+page));
+if(page==='home'){
+app.innerHTML=`<section class="hero"><div class="hero-grid"></div><div class="hero-art"><div class="ring"></div><div class="controller"><span class="cross">✚</span><div class="game-buttons"><i></i><i></i><i></i><i></i></div><div class="analog"></div></div></div><div class="hero-copy"><div class="eyebrow"><i class="dot"></i> INDEPENDENT GAMING PLATFORM</div><h1>PLAY.<br>EXPLORE.<br><span>EXPERIENCE.</span></h1><p>Explore original games, discover new worlds, and experience the next generation of indie gaming.</p><div class="actions"><button class="primary" onclick="go('games')">▶ Explore Games</button><button class="secondary" onclick="go('about')">About Us</button></div></div></section>
+<div class="stats"><div class="stat"><strong>${games.filter(g=>g.status==='Published').length}</strong><span>Published games</span></div><div class="stat"><strong>8</strong><span>Game categories</span></div><div class="stat"><strong>100%</strong><span>Independent</span></div></div>
+${listing()}<section class="banner"><div><h3>Build the next adventure.</h3><p class="muted">Add your own games and grow your Games.lk collection.</p></div><button class="primary" onclick="go('admin');showForm()">Upload a Game →</button></section>`
+}else if(page==='games'){app.innerHTML=listing()}
+else if(page==='admin'){renderAdmin()}
+else if(page==='detail'){renderDetail()}
+else if(page==='about'){
+app.innerHTML=`<div class="panel" style="padding:40px"><div class="eyebrow">OUR STORY</div><h1>About <span>Games.lk</span></h1><p class="muted" style="font-size:16px;max-width:650px">Games.lk is a home for original independent games. Discover new experiences and follow future game releases from the developer.</p><div class="actions" style="margin-top:25px"><button class="primary" onclick="go('games')">Explore Games</button><button class="secondary" onclick="go('admin')">Developer Dashboard</button></div></div><div class="notice" style="margin-top:20px">This is a working local website preview. Games are stored in this browser, not on a public Games.lk server. Public hosting, cloud storage, and secure admin authentication still need to be connected. The three example games are design placeholders.</div>`
+}
+}
+function renderAdmin(){
+app.innerHTML=`<div class="section-head"><div><div class="eyebrow" style="margin-bottom:10px">DEVELOPER STUDIO</div><h2>Game Dashboard</h2><p class="muted">Manage your Games.lk collection.</p></div><button class="secondary" onclick="go('home')">↗ View Website</button></div>
+<div class="notice">Local preview mode · ${db?'Games are saved in this browser.':'Browser storage is unavailable; changes will last only for this session.'} This dashboard is not yet secured by an admin login or connected to a public server.</div>
+<div class="dashboard"><aside class="panel sidebar"><div class="brand" style="font-size:20px;margin-bottom:20px">Games<em>.lk</em></div><button class="active" onclick="renderAdmin()">▦ &nbsp; My Games</button><button onclick="showForm()">＋ &nbsp; Upload Game</button><button onclick="go('home')">↗ &nbsp; Website</button></aside><section class="panel" id="adminContent"></section></div>`;
+document.getElementById('adminContent').innerHTML=`<div class="admin-head"><div><h2 style="font-size:22px">My Games</h2><p class="muted">${games.length} game${games.length===1?'':'s'} in your library</p></div><button class="primary" onclick="showForm()">＋ Upload New Game</button></div>
+${games.length?games.map(g=>`<div class="game-row">${g.cover?`<img class="mini-cover" src="${imageURL(g.cover)}" alt="">`:`<div class="mini-cover art1">✦</div>`}<div class="grow"><strong>${esc(g.title)}</strong><span class="muted" style="font-size:12px">${esc(g.genre)} · ${esc(g.platform)}</span></div><span class="status" style="${g.status==='Draft'?'color:#ccc;background:#333':''}">${esc(g.status)}</span><button class="secondary small" onclick="showForm('${g.id}')">Edit</button><button class="secondary danger small" onclick="askDelete('${g.id}')">Delete</button></div>`).join(''):`<div class="empty"><div style="font-size:36px;color:#ffda24;margin-bottom:15px">✛</div><h3 style="color:#eee">Upload your first game</h3><p>Choose your game file, add a cover image, and publish it to your local library.</p><button class="primary" onclick="showForm()">＋ Add Your Game</button></div>`}`
+}
+function showForm(id){
+editing=id?games.find(g=>g.id===id):null;
+const g=editing||{};
+document.getElementById('adminContent').innerHTML=`<div class="admin-head"><h2 style="font-size:22px">${editing?'Edit Game':'Upload a New Game'}</h2><button class="secondary small" onclick="renderAdmin()">Cancel</button></div><form onsubmit="saveGame(event)" class="form-grid">
+<div class="field full"><label for="title">Game title *</label><input id="title" required maxlength="90" placeholder="Enter your game name" value="${esc(g.title)}"></div>
+<div class="field"><label for="genre">Category</label><select id="genre">${genres.filter(x=>x!=='All').map(x=>`<option ${x===g.genre?'selected':''}>${x}</option>`).join('')}</select></div>
+<div class="field"><label for="platform">Platform</label><select id="platform">${['Browser','Windows','Android','macOS','Linux','Other'].map(x=>`<option ${x===g.platform?'selected':''}>${x}</option>`).join('')}</select></div>
+<div class="field full"><label for="description">Description *</label><textarea id="description" required placeholder="Tell players about your game...">${esc(g.description)}</textarea></div>
+<div class="field"><label for="version">Version</label><input id="version" placeholder="1.0.0" value="${esc(g.version||'1.0.0')}"></div>
+<div class="field"><label for="status">Visibility</label><select id="status"><option ${g.status==='Published'?'selected':''}>Published</option><option ${g.status==='Draft'?'selected':''}>Draft</option></select></div>
+<div class="field full"><label for="instructions">Game instructions</label><textarea id="instructions" placeholder="Controls, system requirements, or how to play">${esc(g.instructions)}</textarea></div>
+<div class="field full upload-box"><label for="cover">Cover image</label><input id="cover" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><span class="muted">PNG, JPG, WebP or GIF. Landscape images work best.${g.cover?' Your existing cover will be kept unless replaced.':''}</span></div>
+<div class="field full upload-box"><label for="gameFile">Game file ${editing?'':'*'}</label><input id="gameFile" type="file" ${editing?'':'required'}><span class="muted">Standalone HTML for browser games. ZIP, EXE, APK, or other builds for downloads. Multi-file web game packages are download-only in this preview.${g.file?' Existing file: '+esc(g.file.name):''}</span></div>
+<div class="actions full"><button class="primary" id="saveButton" type="submit">Save Game</button><button class="secondary" type="button" onclick="renderAdmin()">Cancel</button></div></form>`;
+}
+async function saveGame(e){
+e.preventDefault();
+const v=id=>document.getElementById(id).value.trim();
+const coverFile=document.getElementById('cover').files[0],newFile=document.getElementById('gameFile').files[0],file=newFile||editing?.file;
+if(!file){notify('Choose a game file');return}
+if(v('platform')==='Browser'&&!/\.html?$/i.test(file.name)){notify('Select a downloadable platform or upload standalone HTML.');return}
+if(coverFile&&!/^image\/(png|jpeg|gif|webp)$/.test(coverFile.type)){notify('Choose a supported image format.');return}
+const game={id:editing?.id||'game'+Date.now(),title:v('title'),genre:v('genre'),platform:v('platform'),description:v('description'),version:v('version'),status:v('status'),instructions:v('instructions'),file,cover:coverFile||editing?.cover||null,created:editing?.created||new Date().toISOString()};
+const button=document.getElementById('saveButton');button.disabled=true;button.textContent='Saving...';
+try{await persist(game);const index=games.findIndex(g=>g.id===game.id);if(index<0)games.unshift(game);else games[index]=game;editing=null;renderAdmin();notify('Game saved successfully!')}catch(err){button.disabled=false;button.textContent='Save Game';notify('Storage failed. Try a smaller file.')}
+}
+function askDelete(id){
+const game=games.find(g=>g.id===id);
+if(!game)return;
+document.getElementById('deleteConfirm').onclick=async()=>{try{await persist(game,true);games=games.filter(g=>g.id!==id);document.getElementById('confirmDialog').close();renderAdmin();notify('Game deleted')}catch(e){notify('Could not delete game')}};
+document.getElementById('confirmDialog').showModal()
+}
+function detail(id){selectedGame=allGames().find(g=>g.id===id);if(!selectedGame)return;page='detail';render();window.scrollTo(0,0)}
+function renderDetail(){
+const g=selectedGame;
+if(!g){go('games');return}
+app.innerHTML=`<button class="secondary small" onclick="go('games')" style="margin-bottom:18px">← All Games</button>${cover(g,'detail-cover')}<span class="genre">${esc(g.genre)}</span><h1 style="font-size:clamp(35px,6vw,58px);letter-spacing:-2px">${esc(g.title)}</h1>
+<div class="actions"><button class="primary" ${g.demo?'disabled':''} onclick="${g.platform==='Browser'?'playGame()':'downloadGame()'}">${g.demo?'Sample — Not Available':g.platform==='Browser'?'▶ Play in Browser':'↓ Download Game'}</button>${!g.demo?'<button class="secondary" onclick="downloadGame()">↓ Download File</button>':''}</div>
+<div id="player" style="margin-top:20px"></div>
+<div class="detail-info"><div class="panel"><h2 style="font-size:21px">About the game</h2><p>${esc(g.description)}</p>${g.instructions?`<h3>How to play</h3><p>${esc(g.instructions)}</p>`:''}${g.demo?'<p class="muted">This is a sample game card. Upload your real game from the dashboard to make it available in your local library.</p>':''}</div><div class="panel"><h2 style="font-size:21px">Game information</h2><p>Platform: ${esc(g.platform)}</p><p>Genre: ${esc(g.genre)}</p><p>Version: ${esc(g.version||'—')}</p><p>Developer: Games.lk</p>${g.file?`<p>File size: ${(g.file.size/1048576).toFixed(2)} MB</p>`:''}</div></div>`
+}
+async function playGame(){
+const g=selectedGame;if(!g?.file)return;
+const player=document.getElementById('player');
+player.textContent='Loading game...';
+try{const html=await g.file.text();const frame=document.createElement('iframe');frame.title=g.title;frame.setAttribute('sandbox','allow-scripts allow-pointer-lock');frame.setAttribute('allowfullscreen','');frame.srcdoc=html;player.replaceChildren(frame);player.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){player.textContent='Unable to load this game.'}
+}
+function downloadGame(){
+if(!selectedGame?.file)return;
+const url=URL.createObjectURL(selectedGame.file);const a=document.createElement('a');a.href=url;a.download=selectedGame.file.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)
+}
+render();initialize();
+</script>
+</body>
+</html>
